@@ -3,6 +3,7 @@
   "tagline": "Relaxed Dining, Refined Cuisine in Rapid City",
 
   "indexable": false,
+  "showDraftBanner": false,
   "siteUrl": "https://theblueheron.restaurant",
 
   "phone": "(605) 416-9804",
