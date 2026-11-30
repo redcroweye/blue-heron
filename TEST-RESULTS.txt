@@ -1,13 +1,13 @@
-Dinner menu identical across both sources (byte comparison).
-site/index.html: script syntax and JSON-LD checked
-site/cheap-date-nights/index.html: script syntax and JSON-LD checked
-site/cheap-date-night/index.html: script syntax and JSON-LD checked
-site/visiting-the-black-hills/index.html: script syntax and JSON-LD checked
-site/reservations/index.html: script syntax and JSON-LD checked
-site/menu/index.html: script syntax and JSON-LD checked
-site/private-events/index.html: script syntax and JSON-LD checked
-editor/index.html: script syntax and JSON-LD checked
-Local link issues: []
-Browser visual and accessibility tests not completed; external links/photos not verified.
-Editor handler tests passed: load, validate, preview, export, rollback, reject invalid
-Dedicated menu runtime refresh syntax checked.
+Dinner menu identical across both release sources (byte comparison).
+site/index.html: script syntax and Restaurant JSON-LD checked
+site/cheap-date-nights/index.html: script syntax checked; inactive menu state shows Coming Soon and suppresses expired price/date/menu items
+site/cheap-date-night/index.html: script syntax checked
+site/visiting-the-black-hills/index.html: script syntax checked
+site/reservations/index.html: script syntax checked
+site/menu/index.html: script syntax and Menu JSON-LD checked
+site/private-events/index.html: script syntax checked
+editor/index.html: inline script syntax checked
+editor-test.cjs executes the actual editor inline script using the RC2 promotion JSON and a mocked DOM.
+Editor tests pass: file load, active/paused preview, edit invalidation, future and expired date validation, pairing preview, JSON export, original rollback, invalid data rejection.
+Local link issues: none.
+Browser visual, keyboard, contrast and formal accessibility checks remain outstanding; external photo destinations remain unverified.
