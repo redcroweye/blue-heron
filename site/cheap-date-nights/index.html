@@ -39,7 +39,7 @@
   </style>
 <style>
 :focus-visible{outline:3px solid #d49c39;outline-offset:4px} [hidden]{display:none!important} .skip-link{position:absolute;left:8px;top:-100px;z-index:9999;background:white;color:#004169;padding:12px}.skip-link:focus{top:8px} @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero-slide:first-child{opacity:1!important}}
-</style></head>
+</style><style>.coming-soon-panel{max-width:760px;margin:0 auto;padding:36px 24px;border:1px solid var(--muted-gold);background:#fff;border-radius:12px}.coming-soon-panel h2{font-size:clamp(2rem,5vw,3.25rem);color:var(--primary-navy);line-height:1.05;margin:8px 0 12px}.coming-soon-panel p:not(.eyebrow){max-width:540px;margin:0 auto 20px;color:#555}</style></head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header>
@@ -64,21 +64,21 @@
       <p class="eyebrow">Wednesday + Thursday</p>
       <h1>Cheap Date Night</h1>
       <p class="price" id="hero-price"></p>
-      <p class="dates" id="hero-dates">Check back for the next menu</p>
+      <p class="dates" id="hero-dates">The next menu is on its way</p>
     </div>
   </section>
 
   <section class="how-it-works">
     <div class="container how-grid">
-      <h2>How It Works</h2>
-      <p id="how-description">Each guest chooses an entrée with the paired beer or wine. Prefer to skip the drinks? Choose the non-alcoholic option and enjoy one dessert to share instead.</p>
+      <h2 id="how-title">Coming up</h2>
+      <p id="how-description">We’re putting the next midweek menu together now. Bring someone you like; we’ll take care of dinner.</p>
     </div>
   </section>
 
   <section id="cheap-date-menu" class="section-padding weekly-menu">
     <div class="container text-center">
       <div class="weekly-intro">
-        <p class="eyebrow" style="color:var(--muted-gold)">This Week</p>
+        <p class="eyebrow" id="weekly-label" style="color:var(--muted-gold)">Coming Soon</p>
         <h2>Cheap Date Night</h2>
         <p class="weekly-price" id="weekly-price"></p>
         <p class="weekly-date" id="weekly-date"></p>
@@ -123,11 +123,13 @@ function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
     try{
       const r=await fetch('data/cheap-date-menu.json',{cache:'no-store'}); if(!r.ok) throw new Error('Cheap Date menu unavailable');
       const d=await r.json();
-      document.getElementById('hero-dates').textContent=d.subtitle||'This week';
+      document.getElementById('hero-dates').textContent=d.subtitle||'The next menu is on its way';
       document.getElementById('weekly-date').textContent=d.subtitle||'';
       document.getElementById('weekly-price').textContent=d.price||'';
       document.getElementById('hero-price').textContent=d.price||'';
-      if(d.active!==true || !/^\d{4}-\d{2}-\d{2}$/.test(d.validThrough||'') || (d.validThrough && new Intl.DateTimeFormat('en-CA',{timeZone:'America/Denver',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())>d.validThrough)){document.getElementById('hero-dates').textContent='Check back for the next menu';document.getElementById('weekly-date').textContent='';document.getElementById('weekly-price').textContent='';document.getElementById('hero-price').textContent='';document.getElementById('how-description').textContent='Reservations encouraged, walk-ins welcome.';box.textContent='The next Cheap Date Night menu will be announced soon.';return;}
+      if(d.active!==true || !/^\d{4}-\d{2}-\d{2}$/.test(d.validThrough||'') || (d.validThrough && new Intl.DateTimeFormat('en-CA',{timeZone:'America/Denver',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())>d.validThrough)){document.getElementById('hero-dates').textContent='The next menu is on its way';document.getElementById('weekly-label').textContent='Coming Soon';document.getElementById('how-title').textContent='Coming up';document.getElementById('weekly-date').textContent='';document.getElementById('weekly-price').textContent='';document.getElementById('hero-price').textContent='';document.getElementById('how-description').textContent='We’re putting the next midweek menu together now. Bring someone you like; we’ll take care of dinner.';box.innerHTML='<div class="coming-soon-panel"><p class="eyebrow">Coming soon</p><h2>Another excuse to spend time together.</h2><p>Our next Cheap Date Night menu is taking shape. We’ll share it as soon as it’s ready.</p><a class="btn" href="../menu/">Explore the dinner menu</a></div>';return;}
+      document.getElementById('weekly-label').textContent='This Week';
+      document.getElementById('how-title').textContent='How It Works';
       if(d.description) document.getElementById('how-description').textContent=d.description;
       box.innerHTML=(d.sections||[]).map(s=>menuSectionHTML(s,true)).join('');
     }catch(e){box.innerHTML='<p class="menu-load-error">This week’s Cheap Date Night menu is being updated. Please check back soon.</p>';console.error(e)}
