@@ -247,6 +247,7 @@ def build():
     h = site["hours"]
     base = site["siteUrl"].rstrip("/")
     indexable = bool(site.get("indexable"))
+    show_draft_banner = bool(site.get("showDraftBanner", not indexable))
     files = {}
 
     for out_path, tpl, nav_label, title, desc in PAGES:
@@ -314,7 +315,7 @@ def build():
             "site_name": e(site["name"]),
             "root": root,
             "schema": schema,
-            "draft_banner": "" if indexable else '<div class="draft">Draft site. Not public yet and hidden from search engines.</div>',
+            "draft_banner": '<div class="draft">Draft site. Not public yet and hidden from search engines.</div>' if show_draft_banner else "",
             "nav": "\n      ".join(nav),
             "content": content,
             "year": str(date.today().year),
