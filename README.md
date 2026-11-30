@@ -48,8 +48,10 @@ Repo Settings, Pages, "Deploy from a branch", branch `main`, folder `/docs`.
 
 ## Going live later
 While `"indexable": false` in `data/site.json`, every page tells search engines
-to stay away and shows a "Draft site" banner. That keeps this copy from
-competing with the live site. When you switch over: set `"indexable": true`,
+to stay away. The separate `"showDraftBanner"` setting controls whether the
+visible draft notice appears; it can be hidden on the preview while the preview
+remains no-indexed. That keeps this copy from competing with the live site.
+When you switch over: set `"indexable": true`,
 confirm `siteUrl`, add the closing time to `hours.schemaCloses` (for example
 `"21:00"` format is 24 hour), rebuild, and publish.
 
