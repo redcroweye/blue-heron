@@ -242,6 +242,7 @@ def build():
     menu = menu if isinstance(menu, list) else menu.get("sections", [])
     reviews = load("reviews.json")
     cheap = load("cheap-date.json")
+    cheap_active = cheap.get("active") is True
     visitors = load("visitors.json")
     layout = (SRC / "layout.html").read_text(encoding="utf-8")
     h = site["hours"]
@@ -281,10 +282,15 @@ def build():
             "reviews_cards": review_cards(reviews),
             "social_cards": social_cards(site["social"]),
             "menu_sections": menu_blocks(menu),
-            "cheap_sections": menu_blocks(cheap.get("sections", []), pairings=True),
-            "cheap_price": e(cheap.get("price", "")),
-            "cheap_dates": e(cheap.get("subtitle", "")),
-            "cheap_description": e(cheap.get("description", "")),
+            "cheap_sections": menu_blocks(cheap.get("sections", []), pairings=True) if cheap_active else "",
+            "cheap_price": e(cheap.get("price", "")) if cheap_active else "",
+            "cheap_dates": e(cheap.get("subtitle", "")) if cheap_active else "The next menu is on its way.",
+            "cheap_description": e(cheap.get("description", "")) if cheap_active else "We’re putting the next midweek menu together now. Bring someone you like; we’ll take care of dinner.",
+            "cheap_state_label": "How it works" if cheap_active else "Coming soon",
+            "cheap_coming_soon": "" if cheap_active else '<div class="coming-soon-card" style="max-width:900px;margin:24px auto;padding:32px;border:1px solid #b89d69;background:#f2ede3;border-radius:12px"><span class="label">The next menu is taking shape</span><h2>Another excuse to spend time together is on the way.</h2><p>We’ll share the next Cheap Date Night as soon as the menu is ready.</p></div>',
+            "cheap_card_label": "Midweek" if cheap_active else "Coming soon",
+            "cheap_card_copy": f'{e(cheap.get("price", ""))} for a dinner built for two, with paired beer or wine.' if cheap_active else "Our next Cheap Date Night menu is on its way.",
+            "cheap_card_link": "See this week’s menu" if cheap_active else "See what’s coming",
             "drive_rows": drive_rows(visitors),
             "hours_location": hours_location(site),
             "hero_style": f"background-image:url('{root}{hero}')" if hero else "",
