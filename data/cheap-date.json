@@ -1,5 +1,7 @@
 {
   "title": "Cheap Date Night",
+  "active": false,
+  "validThrough": "2026-11-19",
   "subtitle": "Wednesday 11/18/26 & Thursday 11/19/26",
   "price": "$50 for Two",
   "description": "Each guest chooses an entrée with the paired beer or wine. If you prefer to skip the drinks and both choose the non-alcoholic option, enjoy one dessert to share instead.",
