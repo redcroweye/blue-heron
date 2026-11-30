@@ -1,0 +1,43 @@
+{
+  "release": "BH-REL-001 RC2",
+  "status": "hold",
+  "sources": [
+    "24a814f9197fb3f76e71b03fe6eaf3db7814a2ee",
+    "2cb662c6df4ceefa219d78a74f31fc6568863934"
+  ],
+  "files": {
+    "DEPLOYMENT.md": "ec690540092990a758c4a10866476e2139a8d83a6818a8c1dfcfbb4dfe327db3",
+    "TEST-RESULTS.txt": "7759cd16a9d14ef38afc834a952b5fa8876ecaa2e4ea854760e2d75aa0946f10",
+    "editor/index.html": "7e6ed6b19e19a65b149424e4c5599af9ff59c655e1af612c39b31ddf1cee33b1",
+    "editor-test.cjs": "6d992f1a8c5dd2dcfc8bf78b78e3e3026b0eb98b0a97977e9304290c907537a8",
+    "rollback/blue-heron-2cb662c6df4ceefa219d78a74f31fc6568863934.zip": "d2688dfa9660f1455d828ae9c42190ea4bdc249a7951dc27c8d091f6fb6f339e",
+    "rollback/blue-heron-brochure-24a814f9197fb3f76e71b03fe6eaf3db7814a2ee.zip": "06ec0e29bdff67586b076cfe513967d046b9238b438bdcd06679a2105914bb08",
+    "site/.nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "site/BH-Horizontal-White.svg": "135d66b21ebbf22de7c578880e4a0b24947fb5dd3bcd9b1e6d121cc2480b35e5",
+    "site/BH-Standard-White.svg": "1277dcae3d7a24a2458be2d3f01813b5bd3fdb919290b919436c57672fc4cecb",
+    "site/CNAME": "6f2760744af0b826a8e3dbac08e06908614e5c4b2843b652676ea66fca2d219d",
+    "site/LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "site/apple-touch-icon.png": "3f1b4bd630b14226b9582abe078b34d3f860471c656c61ede5db71fd4f8a5813",
+    "site/assets/css/site.css": "b556767fa132c50825edaba2b1d77c0524c3e2a4d860b3478d2958dc7501f198",
+    "site/assets/img/BH-Horizontal-White.svg": "135d66b21ebbf22de7c578880e4a0b24947fb5dd3bcd9b1e6d121cc2480b35e5",
+    "site/assets/img/BH-Standard-White.svg": "1277dcae3d7a24a2458be2d3f01813b5bd3fdb919290b919436c57672fc4cecb",
+    "site/assets/img/apple-touch-icon.png": "3f1b4bd630b14226b9582abe078b34d3f860471c656c61ede5db71fd4f8a5813",
+    "site/assets/img/favicon.ico": "3f1b4bd630b14226b9582abe078b34d3f860471c656c61ede5db71fd4f8a5813",
+    "site/assets/img/favicon.svg": "88edd083f70619bea490c695248a4dfe050ac29f76275004a892596f578628fb",
+    "site/assets/photos/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "site/cheap-date-night/index.html": "32e98bb0016c786c29092c4a9f3ee23d34baed7000afc3519e3abab3fad778ef",
+    "site/cheap-date-nights/data/cheap-date-menu.json": "b98bc1a59e8ba1cad02c1a1ccd55f7b7279eec4b222091c1dc04806d2454e5f0",
+    "site/cheap-date-nights/index.html": "879de50387e4b4a8f0e520708ff9d3f769b2a656614652b8f5cdc1abc63d9fa3",
+    "site/data/menu.json": "5de6564b80d28969b5b8713aaa75687f5d6eae36f78b60eaaef6fd1ab7a67a6b",
+    "site/data/site.json": "3a9da60376cddbd907717ec958b1675cc1e932f2f496efc36e0babe2af7a80d4",
+    "site/favicon.ico": "3f1b4bd630b14226b9582abe078b34d3f860471c656c61ede5db71fd4f8a5813",
+    "site/favicon.svg": "88edd083f70619bea490c695248a4dfe050ac29f76275004a892596f578628fb",
+    "site/index.html": "059615e96a480b594b6c6ae0c7f3f3c4917ff901b757427d29f9764a784b775c",
+    "site/menu/index.html": "6e9fefdfe763c106686e06c10db2f7428d5ef44e4a2fc26ec65ae4d7f8f9ddf5",
+    "site/private-events/index.html": "8de01fdb4e10a564299c47436302e10ed87d1024268934a7576add770edc7cc2",
+    "site/reservations/index.html": "9c2191fa1f802042f6b460bc7ea092f921f09c2eca42ddd832b3a232d5c0cef4",
+    "site/robots.txt": "91508f0bce54dbda1db195e615a17f1c5ab483abb8cb104cbcba77e6160131fc",
+    "site/sitemap.xml": "0dcf07148ff5e39f28c4a0b01e6633b87dfedb9f7f67338a1430dee399e33e98",
+    "site/visiting-the-black-hills/index.html": "16298d76fbc202dd8bf4b9e7186874b6cbda07b7f693835a1bb80c6fc4335888"
+  }
+}

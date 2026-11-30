@@ -1,0 +1,13 @@
+Dinner menu identical across both sources (byte comparison).
+site/index.html: script syntax and JSON-LD checked
+site/cheap-date-nights/index.html: script syntax and JSON-LD checked
+site/cheap-date-night/index.html: script syntax and JSON-LD checked
+site/visiting-the-black-hills/index.html: script syntax and JSON-LD checked
+site/reservations/index.html: script syntax and JSON-LD checked
+site/menu/index.html: script syntax and JSON-LD checked
+site/private-events/index.html: script syntax and JSON-LD checked
+editor/index.html: script syntax and JSON-LD checked
+Local link issues: []
+Browser visual and accessibility tests not completed; external links/photos not verified.
+Editor handler tests passed: load, validate, preview, export, rollback, reject invalid
+Dedicated menu runtime refresh syntax checked.

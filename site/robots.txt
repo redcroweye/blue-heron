@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://theblueheron.restaurant/sitemap.xml
