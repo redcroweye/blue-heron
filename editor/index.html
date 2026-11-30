@@ -1,3 +1,145 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cheap Date Night editor</title><style>body{font:18px system-ui;max-width:850px;margin:2rem auto;padding:1rem}textarea{width:100%;min-height:300px}button,input{font:inherit;margin:8px 0}pre{white-space:pre-wrap}</style><h1>Cheap Date Night editor</h1><p>Load the current JSON, edit, preview, then download the replacement. No live changes occur here.</p><label>Current menu <input id="file" type="file" accept=".json"></label><label for="draft">Menu JSON</label><textarea id="draft"></textarea><button id="preview">Validate and preview</button> <button id="save" disabled>Download replacement</button> <button id="rollback" disabled>Download original</button><p id="status" role="status"></p><pre id="output"></pre><script>
-let original,validated;const $=id=>document.getElementById(id);function download(s){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'application/json'}));a.download='cheap-date-menu.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}$('file').onchange=async()=>{original=await $('file').files[0].text();$('draft').value=original;$('rollback').disabled=false;$('save').disabled=true};$('draft').oninput=()=>{$('save').disabled=true};$('preview').onclick=()=>{try{const d=JSON.parse($('draft').value);if(typeof d.active!=='boolean'||!/^\d{4}-\d{2}-\d{2}$/.test(d.validThrough)||!d.subtitle||!Array.isArray(d.sections)||!d.sections.length)throw Error('Require active, validThrough, subtitle and sections');for(const s of d.sections){if(!s.title||!Array.isArray(s.items)||!s.items.length||s.items.some(i=>typeof i.name!=='string'||!i.name.trim()))throw Error('Each section needs named items')}validated=JSON.stringify(d,null,2)+'\n';$('output').textContent=[d.active?'Active':'Paused',d.subtitle,d.validThrough,d.price,d.description,...d.sections.flatMap(s=>[s.title,...s.items.map(i=>[i.name,i.description,i.price].filter(Boolean).join(' — '))])].filter(Boolean).join('\n');$('status').textContent='Valid. Review preview before download.';$('save').disabled=false}catch(e){$('status').textContent=e.message;$('save').disabled=true}};$('save').onclick=()=>download(validated);$('rollback').onclick=()=>download(original);
-</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheap Date Night menu editor</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #0f1110; background: #f2ede3; }
+    * { box-sizing: border-box; }
+    body { max-width: 900px; margin: 2rem auto; padding: 0 1rem 3rem; }
+    h1, h2 { color: #004169; line-height: 1.15; }
+    label { display: block; margin: 1rem 0 .35rem; font-weight: 600; }
+    input, textarea, button { font: inherit; }
+    textarea { display: block; width: 100%; min-height: 22rem; padding: .8rem; border: 1px solid #2b5876; border-radius: 6px; background: white; font: 14px/1.45 ui-monospace, monospace; }
+    button { margin: .75rem .5rem .75rem 0; padding: .65rem 1rem; border: 2px solid #004169; border-radius: 4px; color: #004169; background: transparent; font-weight: 600; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    :focus-visible { outline: 3px solid #b89d69; outline-offset: 3px; }
+    pre { overflow-x: auto; white-space: pre-wrap; padding: 1rem; border-left: 4px solid #b89d69; background: white; }
+    .note { padding: .8rem 1rem; background: white; border-left: 4px solid #74bcda; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Cheap Date Night menu editor</h1>
+    <p class="note">Load the current menu JSON, make edits, validate and review the content preview, then download the replacement. This tool does not publish changes to the website.</p>
+
+    <label for="file">Current menu JSON file</label>
+    <input id="file" type="file" accept=".json,application/json">
+
+    <label for="draft">Menu JSON</label>
+    <textarea id="draft" spellcheck="false" aria-describedby="edit-help"></textarea>
+    <p id="edit-help">Keep the original file. Use Download original if you need to restore it.</p>
+
+    <button id="preview" type="button">Validate and preview</button>
+    <button id="save" type="button" disabled>Download replacement</button>
+    <button id="rollback" type="button" disabled>Download original</button>
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <section aria-labelledby="preview-title">
+      <h2 id="preview-title">Content preview</h2>
+      <pre id="output"></pre>
+    </section>
+  </main>
+  <script>
+    let original;
+    let validated;
+    const $ = id => document.getElementById(id);
+
+    function download(contents) {
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(new Blob([contents], { type: 'application/json' }));
+      link.download = 'cheap-date-menu.json';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    }
+
+    function denverToday() {
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Denver', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).format(new Date());
+    }
+
+    function validateMenu(menu) {
+      if (typeof menu.active !== 'boolean') throw new Error('Require active to be true or false');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(menu.validThrough || '')) throw new Error('Require validThrough in YYYY-MM-DD format');
+      const parsedDate = new Date(`${menu.validThrough}T00:00:00Z`);
+      if (!Number.isFinite(parsedDate.valueOf()) || parsedDate.toISOString().slice(0, 10) !== menu.validThrough) {
+        throw new Error('validThrough must be a real calendar date');
+      }
+      if (menu.active && menu.validThrough < denverToday()) {
+        throw new Error('An active menu must be valid through today or a future date');
+      }
+      if (typeof menu.subtitle !== 'string' || !menu.subtitle.trim()) throw new Error('Require a menu subtitle');
+      if (!Array.isArray(menu.sections) || !menu.sections.length) throw new Error('Require at least one menu section');
+
+      for (const section of menu.sections) {
+        if (!section.title || !Array.isArray(section.items) || !section.items.length ||
+            section.items.some(item => typeof item.name !== 'string' || !item.name.trim())) {
+          throw new Error('Each section needs a title and named items');
+        }
+        for (const item of section.items) {
+          if (item.pairings !== undefined && (!Array.isArray(item.pairings) || item.pairings.some(p => !p.label || !p.name))) {
+            throw new Error('Each pairing needs a label and name');
+          }
+        }
+      }
+      return menu;
+    }
+
+    function previewText(menu) {
+      const lines = [
+        menu.active ? 'Active' : 'Paused',
+        menu.subtitle,
+        `Valid through: ${menu.validThrough}`,
+        menu.price || '',
+        menu.description || '',
+      ];
+      for (const section of menu.sections) {
+        lines.push('', section.title);
+        if (section.subtitle) lines.push(section.subtitle);
+        for (const item of section.items) {
+          lines.push(`• ${item.name}${item.price ? ` — ${item.price}` : ''}`);
+          if (item.description) lines.push(`  ${item.description}`);
+          for (const pairing of item.pairings || []) {
+            lines.push(`  ${pairing.label}: ${pairing.name}${pairing.description ? ` — ${pairing.description}` : ''}`);
+          }
+        }
+      }
+      return lines.filter((line, index) => line || (index > 0 && lines[index - 1]));
+    }
+
+    $('file').onchange = async () => {
+      const file = $('file').files[0];
+      if (!file) return;
+      original = await file.text();
+      $('draft').value = original;
+      $('rollback').disabled = false;
+      $('save').disabled = true;
+      $('status').textContent = 'Original loaded. Validate after editing.';
+      $('output').textContent = '';
+    };
+
+    $('draft').oninput = () => {
+      $('save').disabled = true;
+      $('status').textContent = 'Changes need validation before download.';
+    };
+
+    $('preview').onclick = () => {
+      try {
+        const menu = validateMenu(JSON.parse($('draft').value));
+        validated = `${JSON.stringify(menu, null, 2)}\n`;
+        $('output').textContent = previewText(menu).join('\n');
+        $('status').textContent = 'Valid. Review the content preview before download.';
+        $('save').disabled = false;
+      } catch (error) {
+        $('status').textContent = error.message;
+        $('save').disabled = true;
+      }
+    };
+
+    $('save').onclick = () => { if (validated) download(validated); };
+    $('rollback').onclick = () => { if (original !== undefined) download(original); };
+  </script>
+</body>
+</html>
