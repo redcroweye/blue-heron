@@ -1,0 +1,72 @@
+{
+  "title": "Cheap Date Night",
+  "active": false,
+  "subtitle": "8.12.26",
+  "price": "$40 for Two",
+  "description": "Each person gets a choice of entree served with the paired beer or wine, or choose a dessert to share.",
+  "sourceFilename": "08-12-2026.jpg",
+  "printedDate": "8.12.26",
+  "dateReview": false,
+  "sections": [
+    {
+      "title": "Entrées",
+      "subtitle": "",
+      "items": [
+        {
+          "name": "Chicken Risotto",
+          "price": "",
+          "description": "Chicken Confit, Cedar Creek Gardens Corn & Leek Risotto, Parmesan, Basil",
+          "pairings": [
+            {
+              "label": "Wine",
+              "name": "Château du Pont Sauvignon Blanc 2024",
+              "description": "France"
+            },
+            {
+              "label": "Beer",
+              "name": "Grain Belt Premium",
+              "description": "The good stuff"
+            }
+          ]
+        },
+        {
+          "name": "Summer Squash Rigatoni",
+          "price": "",
+          "description": "Cedar Creek Gardens Zucchini, Garlic, Rigatoni Pasta, Parmesan, Basil",
+          "pairings": [
+            {
+              "label": "Wine",
+              "name": "Risata Prosecco D.O.C. Extra Dry NV",
+              "description": "Veneto, Italy"
+            },
+            {
+              "label": "Beer",
+              "name": "Hamm’s Tall Boy",
+              "description": "From the Land of Sky Blue Waters"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Dessert",
+      "items": [
+        {
+          "name": "Cheesecake",
+          "price": "",
+          "description": "New York Style, Orange Suprêmes, Orange Marmalade"
+        },
+        {
+          "name": "Chocolate Tart",
+          "price": "",
+          "description": "Chocolate Ganache, Oreo Cookie Crust, French Vanilla Ice Cream"
+        },
+        {
+          "name": "Lemon Tart",
+          "price": "",
+          "description": "Lemon Curd, Raspberry Sauce, Toasted Meringue, Sable Dough"
+        }
+      ]
+    }
+  ]
+}

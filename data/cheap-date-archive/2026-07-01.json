@@ -1,0 +1,72 @@
+{
+  "title": "Cheap Date Night",
+  "active": false,
+  "subtitle": "07/01/2026 (archive filename date; service date unconfirmed)",
+  "price": "$40 for Two",
+  "description": "Each person gets a choice of entree served with the paired beer or wine, or choose a dessert to share.",
+  "sourceFilename": "07-01-2026.jpg",
+  "printedDate": null,
+  "dateReview": true,
+  "sections": [
+    {
+      "title": "Entrées",
+      "subtitle": "",
+      "items": [
+        {
+          "name": "Braised Pork Shank",
+          "price": "",
+          "description": "Garlic Mashed Potatoes, Braised Greens, Pan Jus",
+          "pairings": [
+            {
+              "label": "Wine",
+              "name": "Stoller Pinot Noir Rosé 2024",
+              "description": "Willamette Valley"
+            },
+            {
+              "label": "Beer",
+              "name": "Grain Belt Premium",
+              "description": "The good stuff"
+            }
+          ]
+        },
+        {
+          "name": "Summer Squash and Basil Pasta",
+          "price": "",
+          "description": "Zucchini, Garlic, Rigatoni Pasta, Parmesan, Basil",
+          "pairings": [
+            {
+              "label": "Wine",
+              "name": "Château du Pont 2024",
+              "description": "France"
+            },
+            {
+              "label": "Beer",
+              "name": "Modelo Especial",
+              "description": "Mexican Lager"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Dessert",
+      "items": [
+        {
+          "name": "Cheesecake",
+          "price": "",
+          "description": "New York Style, Orange Suprêmes, Orange Marmalade"
+        },
+        {
+          "name": "Chocolate Tart",
+          "price": "",
+          "description": "Chocolate Ganache, Oreo Cookie Crust, French Vanilla Ice Cream"
+        },
+        {
+          "name": "Lemon Tart",
+          "price": "",
+          "description": "Lemon Curd, Raspberry Sauce, Toasted Meringue, Sable Dough"
+        }
+      ]
+    }
+  ]
+}

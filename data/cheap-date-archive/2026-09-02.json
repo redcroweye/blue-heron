@@ -1,0 +1,72 @@
+{
+  "title": "Cheap Date Night",
+  "active": false,
+  "subtitle": "9.2.26",
+  "price": "$40 for Two",
+  "description": "Each person gets a choice of entree served with the paired beer or wine, or choose a dessert to share.",
+  "sourceFilename": "09-02-2026.jpg",
+  "printedDate": "9.2.26",
+  "dateReview": false,
+  "sections": [
+    {
+      "title": "Entrées",
+      "subtitle": "",
+      "items": [
+        {
+          "name": "Pork Sugo Pasta",
+          "price": "",
+          "description": "Slow-Braised Pork Shoulder, Red Wine-Tomato Sauce, Spinach, Rigatoni, Parmesan",
+          "pairings": [
+            {
+              "label": "Wine",
+              "name": "AVV Pinot Noir 2023",
+              "description": "Alexander Valley"
+            },
+            {
+              "label": "Beer",
+              "name": "Grain Belt Premium",
+              "description": "The Friendly Beer. Minnesota Nice!"
+            }
+          ]
+        },
+        {
+          "name": "Corn Risotto",
+          "price": "",
+          "description": "Zucchini, Corn, Spinach, Crispy Leeks, Parmesan",
+          "pairings": [
+            {
+              "label": "Wine",
+              "name": "Schmitt Söhne Riesling 2024",
+              "description": "Germany"
+            },
+            {
+              "label": "Beer",
+              "name": "Fernson “Lion’s Paw”",
+              "description": "Amber Lager"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Dessert",
+      "items": [
+        {
+          "name": "Cheesecake",
+          "price": "",
+          "description": "New York Style, Orange Suprêmes, Orange Marmalade"
+        },
+        {
+          "name": "Chocolate Tart",
+          "price": "",
+          "description": "Chocolate Ganache, Oreo Cookie Crust, French Vanilla Ice Cream"
+        },
+        {
+          "name": "Lemon Tart",
+          "price": "",
+          "description": "Lemon Curd, Raspberry Sauce, Toasted Meringue, Sable Dough"
+        }
+      ]
+    }
+  ]
+}

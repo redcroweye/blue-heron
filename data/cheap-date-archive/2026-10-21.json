@@ -1,0 +1,72 @@
+{
+  "title": "Cheap Date Night",
+  "active": false,
+  "subtitle": "Wed, 10.21.26 & Thurs, 10.22.26",
+  "price": "$50 for Two",
+  "description": "Each guest chooses an entree with the paired beer or wine. If you prefer to skip the drinks and both choose the non-alcoholic option, enjoy one dessert to share instead.",
+  "sourceFilename": "10-21-2026.jpg",
+  "printedDate": "Wed, 10.21.26 & Thurs, 10.22.26",
+  "dateReview": false,
+  "sections": [
+    {
+      "title": "Entrées",
+      "subtitle": "",
+      "items": [
+        {
+          "name": "Pork Shanks",
+          "price": "",
+          "description": "Garlic Mashed Potatoes, Roasted Brussel Sprouts, Spiced Jus",
+          "pairings": [
+            {
+              "label": "Wine",
+              "name": "Böen Pinot Noir 2023",
+              "description": "California"
+            },
+            {
+              "label": "Beer",
+              "name": "Hamm’s Tall Boy",
+              "description": "From the Land of Sky Blue Waters"
+            }
+          ]
+        },
+        {
+          "name": "Roasted Vegetable Rigatoni Pasta",
+          "price": "",
+          "description": "Zucchini, Tomatoes, Onions, Red Peppers, Eggplant, Basil, Parmesan",
+          "pairings": [
+            {
+              "label": "Wine",
+              "name": "Stoneleigh 2025",
+              "description": "New Zealand"
+            },
+            {
+              "label": "Beer",
+              "name": "Fernson “Lion’s Paw”",
+              "description": "Amber Lager"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Dessert",
+      "items": [
+        {
+          "name": "Cheesecake",
+          "price": "",
+          "description": "New York Style, Orange Suprêmes, Orange Marmalade"
+        },
+        {
+          "name": "Chocolate Tart",
+          "price": "",
+          "description": "Chocolate Ganache, Oreo Cookie Crust, French Vanilla Ice Cream"
+        },
+        {
+          "name": "Pumpkin Pie",
+          "price": "",
+          "description": "Spiced Pumpkin Filling, Traditional Pie Crust, Whipped Cream, Cream Cheese Ice Cream, Salted Caramel, Pecan Crumble"
+        }
+      ]
+    }
+  ]
+}
