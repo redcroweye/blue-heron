@@ -262,7 +262,7 @@ def archive_pages(records, layout, page_values, base, indexable):
         root = "../" * rel.count("/")
         values = dict(page_values)
         values.update(title=e(title), description=e(description), root=root,
-                      schema="", og_image_tag="", content=content,
+                      schema="", content=content,
                       canonical_tag=f'<link rel="canonical" href="{e(base + "/" + rel.replace("index.html", ""))}">' if indexable else "",
                       nav="".join(f'<a href="{root}{p[0].replace("index.html", "")}">{e(p[2])}</a>' for p in PAGES if p[2]))
         pages[rel] = fill(layout, values, "archive layout")
@@ -359,13 +359,13 @@ def build():
             schema = ld_tag(restaurant_schema(site))
         elif tpl == "menu":
             schema = ld_tag(menu_schema(menu, site))
-        og = find_photo("og")
+        og = find_photo("PXL_20261125_220501488")
         page_values = {
             "title": e(title),
             "description": e(desc),
             "robots_tag": '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">' if indexable else '<meta name="robots" content="noindex, nofollow">',
             "canonical_tag": f'<link rel="canonical" href="{e(url)}">' if indexable else "",
-            "og_image_tag": f'<meta property="og:image" content="{e(base + "/" + og)}">' if og else "",
+            "og_image_tag": f'<meta property="og:image" content="{e(base + "/" + og)}">\n<meta name="twitter:image" content="{e(base + "/" + og)}">\n<meta property="og:image:alt" content="Pear salad and a glass of red wine at The Blue Heron">\n<meta name="twitter:image:alt" content="Pear salad and a glass of red wine at The Blue Heron">' if og else "",
             "site_name": e(site["name"]),
             "root": root,
             "schema": schema,
