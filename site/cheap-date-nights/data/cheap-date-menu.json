@@ -1,6 +1,6 @@
 {
   "title": "Cheap Date Night",
-  "subtitle": "Wednesday 11/18/26 & Thursday 11/19/26",
+  "subtitle": "Wednesday 12/2/26 & Thursday 12/3/26",
   "price": "$50 for Two",
   "description": "Each guest chooses an entrée with the paired beer or wine. If you prefer to skip the drinks and both choose the non-alcoholic option, enjoy one dessert to share instead.",
   "sections": [
@@ -9,31 +9,31 @@
       "subtitle": "Choose one per guest",
       "items": [
         {
-          "name": "Chicken Parmesan Sandwich",
+          "name": "Chicken & Southern Dirty Rice",
           "price": "",
-          "description": "Hand Breaded Chicken Breast, Mozzarella, Basil Butter, Marinara, Hoagie Bun, Served with Fries",
+          "description": "Pan-Roasted Chicken, Jasmine Rice, Black Beans, Vegetables, Sausage, Chicken Velouté",
+          "pairings": [
+            {
+              "label": "Wine",
+              "name": "Silver Ghost Cabernet",
+              "description": "Napa Valley"
+            },
+            {
+              "label": "Beer",
+              "name": "Lost Cabin Lord Grizzly",
+              "description": "Scotch Ale"
+            }
+          ]
+        },
+        {
+          "name": "Marinara & Lentil Pasta",
+          "price": "",
+          "description": "Braised Lentils, Marinara, Rigatoni, Parmesan, Fresh Herbs",
           "pairings": [
             {
               "label": "Wine",
               "name": "Böen Pinot Noir 2023",
               "description": "California"
-            },
-            {
-              "label": "Beer",
-              "name": "Fernson Lion’s Paw",
-              "description": "Amber Lager"
-            }
-          ]
-        },
-        {
-          "name": "Creamy Fettuccine Pasta",
-          "price": "",
-          "description": "Fettuccine, Garlic Parmesan Cream Sauce, Broccoli, Peas, Spinach",
-          "pairings": [
-            {
-              "label": "Wine",
-              "name": "Risata Prosecco D.O.C. Extra Dry NV",
-              "description": "Veneto, Italy"
             },
             {
               "label": "Beer",
@@ -66,6 +66,6 @@
       ]
     }
   ],
-  "active": false,
-  "validThrough": "2026-11-19"
+  "active": true,
+  "validThrough": "2026-12-03"
 }
