@@ -121,8 +121,8 @@ a { color: inherit; text-decoration: none; }
 .fine { font-size: .9rem; color: var(--slate-blue); font-weight: 400; margin-top: 44px; }
 
 /* Date night price */
-.price-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-top: 18px; justify-content: center; }
-.hero.left .price-line { justify-content: flex-start; }
+.price-line { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 18px; justify-content: center; }
+.hero.left .price-line { align-items: flex-start; }
 .price-big { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 600; color: var(--text-light); }
 .price-when { text-transform: uppercase; letter-spacing: var(--tracking-wide); font-size: .85rem; color: var(--accent-sky-blue); }
 
