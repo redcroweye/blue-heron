@@ -1,0 +1,72 @@
+{
+  "title": "Cheap Date Night",
+  "active": false,
+  "subtitle": "8.26.26",
+  "price": "$40 for Two",
+  "description": "Each person gets a choice of entree served with the paired beer or wine, or choose a dessert to share.",
+  "sourceFilename": "08-26-2026.jpg",
+  "printedDate": "8.26.26",
+  "dateReview": false,
+  "sections": [
+    {
+      "title": "Entrées",
+      "subtitle": "",
+      "items": [
+        {
+          "name": "Cuban Sandwich",
+          "price": "",
+          "description": "Pulled Pork, Ham, Swiss Cheese, Mustard, Pickles, Toasted Bread, Choice of Fries or Salt & Vinegar Chips",
+          "pairings": [
+            {
+              "label": "Wine",
+              "name": "Schmitt Söhne Riesling 2024",
+              "description": "Germany"
+            },
+            {
+              "label": "Beer",
+              "name": "Grain Belt Premium",
+              "description": "The Friendly Beer. Minnesota Nice!"
+            }
+          ]
+        },
+        {
+          "name": "Leek & Corn Risotto",
+          "price": "",
+          "description": "Pickled Red Onions, Crispy Leeks, Basil",
+          "pairings": [
+            {
+              "label": "Wine",
+              "name": "Risata Prosecco D.O.C. Extra Dry NV",
+              "description": "Veneto, Italy"
+            },
+            {
+              "label": "Beer",
+              "name": "Fernson “Lion’s Paw”",
+              "description": "Amber Lager"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Dessert",
+      "items": [
+        {
+          "name": "Cheesecake",
+          "price": "",
+          "description": "New York Style, Orange Suprêmes, Orange Marmalade"
+        },
+        {
+          "name": "Chocolate Tart",
+          "price": "",
+          "description": "Chocolate Ganache, Oreo Cookie Crust, French Vanilla Ice Cream"
+        },
+        {
+          "name": "Lemon Tart",
+          "price": "",
+          "description": "Lemon Curd, Raspberry Sauce, Toasted Meringue, Sable Dough"
+        }
+      ]
+    }
+  ]
+}
