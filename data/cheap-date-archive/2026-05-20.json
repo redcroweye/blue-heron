@@ -1,0 +1,58 @@
+{
+  "title": "Cheap Date Night",
+  "active": false,
+  "subtitle": "05/20/2026 (archive filename date; service date unconfirmed)",
+  "price": "$40 for Two",
+  "description": "Each person gets a choice of entree and a glass of beer or wine.",
+  "sourceFilename": "05-20-2026.jpg",
+  "printedDate": null,
+  "dateReview": true,
+  "sections": [
+    {
+      "title": "Entrées",
+      "subtitle": "",
+      "items": [
+        {
+          "name": "Neapolitan Pork Ragu",
+          "price": "",
+          "description": "Slow-Cooked Pork Shank, Pappardelle Pasta, Crispy Leeks, Arugula"
+        },
+        {
+          "name": "Falafel Salad",
+          "price": "",
+          "description": "Seared Falafel, Gem Lettuce, English Cucumbers, Red Onions, Radishes, Tomato Vinaigrette, Goat Cheese, Pistachio Pesto"
+        }
+      ]
+    },
+    {
+      "title": "Wine",
+      "items": [
+        {
+          "name": "Ch. de Pont AOP Sauv Blanc 2024",
+          "price": "",
+          "description": "Touraine, France"
+        },
+        {
+          "name": "AVV Pinot Noir 2023",
+          "price": "",
+          "description": "Alexander Valley"
+        }
+      ]
+    },
+    {
+      "title": "Beer",
+      "items": [
+        {
+          "name": "Dakota Point “Tangerine Treat”",
+          "price": "",
+          "description": "Fruited Wheat Beer"
+        },
+        {
+          "name": "Fernson “Lion’s Paw”",
+          "price": "",
+          "description": "Amber Lager"
+        }
+      ]
+    }
+  ]
+}
