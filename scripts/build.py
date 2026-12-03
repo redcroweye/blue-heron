@@ -240,7 +240,7 @@ def find_photo(stem):
 def archive_records():
     records = []
     for path in sorted((DATA / "cheap-date-archive").glob("*.json"), reverse=True):
-        if date.fromisoformat(path.stem).isoformat() != path.stem:
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}(?:-v[b-z])?", path.stem) or date.fromisoformat(path.stem[:10]).isoformat() != path.stem[:10]:
             raise ValueError(f"Invalid archive filename: {path.name}")
         record = json.loads(path.read_text(encoding="utf-8"))
         if not record.get("subtitle") or not record.get("sections"):
