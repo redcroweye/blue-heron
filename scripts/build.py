@@ -242,7 +242,7 @@ def build():
     menu = menu if isinstance(menu, list) else menu.get("sections", [])
     reviews = load("reviews.json")
     cheap = load("cheap-date.json")
-    cheap_active = cheap.get("active") is True
+    cheap_active = bool(cheap.get("sections"))
     visitors = load("visitors.json")
     layout = (SRC / "layout.html").read_text(encoding="utf-8")
     h = site["hours"]
