@@ -63,8 +63,8 @@
       <img src="../BH-Standard-White.svg" class="hero-logo" alt="The Blue Heron">
       <p class="eyebrow">Wednesday + Thursday</p>
       <h1>Cheap Date Night</h1>
-      <p class="price" id="hero-price"></p>
-      <p class="dates" id="hero-dates">The next menu is on its way</p>
+      <p class="price" id="hero-price">$50 for Two</p>
+      <p class="dates" id="hero-dates">Wednesday 12/2/26 &amp; Thursday 12/3/26</p><p class="dates" id="hero-status">Past menu</p>
     </div>
   </section>
 
@@ -78,12 +78,13 @@
   <section id="cheap-date-menu" class="section-padding weekly-menu">
     <div class="container text-center">
       <div class="weekly-intro">
-        <p class="eyebrow" id="weekly-label" style="color:var(--muted-gold)">Coming Soon</p>
+        <p class="eyebrow" id="weekly-label" style="color:var(--muted-gold)">Past menu</p>
         <h2>Cheap Date Night</h2>
-        <p class="weekly-price" id="weekly-price"></p>
-        <p class="weekly-date" id="weekly-date"></p>
+        <p class="weekly-price" id="weekly-price">$50 for Two</p>
+        <p class="weekly-date" id="weekly-date">Wednesday 12/2/26 &amp; Thursday 12/3/26</p>
       </div>
-      <div id="cheap-menu-sections"><p class="menu-load-error">Loading Cheap Date Night menu...</p></div>
+      <div id="cheap-menu-sections"><section class="menu-block"><div class="menu-header"><h2>Entrées</h2><div class="menu-subtitle">Choose one per guest</div></div><div class="menu-grid"><div class="menu-item"><div class="menu-item-row"><span class="menu-item-title">Chicken &amp; Southern Dirty Rice</span></div><span class="menu-item-desc">Pan-Roasted Chicken, Jasmine Rice, Black Beans, Vegetables, Sausage, Chicken Velouté</span><div class="pairings"><div class="pairing"><strong>Wine</strong> Silver Ghost Cabernet — Napa Valley</div><div class="pairing"><strong>Beer</strong> Lost Cabin Lord Grizzly — Scotch Ale</div></div></div><div class="menu-item"><div class="menu-item-row"><span class="menu-item-title">Marinara &amp; Lentil Pasta</span></div><span class="menu-item-desc">Braised Lentils, Marinara, Rigatoni, Parmesan, Fresh Herbs</span><div class="pairings"><div class="pairing"><strong>Wine</strong> Böen Pinot Noir 2023 — California</div><div class="pairing"><strong>Beer</strong> Grain Belt Premium — The Friendly Beer · Minnesota · Nice!</div></div></div></div></section>
+<section class="menu-block"><div class="menu-header"><h2>Dessert</h2><div class="menu-subtitle">Available with the non-alcoholic option</div></div><div class="menu-grid"><div class="menu-item"><div class="menu-item-row"><span class="menu-item-title">Cheesecake</span></div><span class="menu-item-desc">New York Style, Orange Suprêmes, Orange Marmalade</span></div><div class="menu-item"><div class="menu-item-row"><span class="menu-item-title">Chocolate Tart</span></div><span class="menu-item-desc">Chocolate Ganache, Oreo Cookie Crust, French Vanilla Ice Cream</span></div><div class="menu-item"><div class="menu-item-row"><span class="menu-item-title">Pumpkin Pie</span></div><span class="menu-item-desc">Spiced Pumpkin Filling, Traditional Pie Crust, Whipped Cream, Cream Cheese Ice Cream, Salted Caramel, Pecan Crumble</span></div></div></section></div><p id="next-menu-note">Our next menu is taking shape.</p>
     </div>
   </section>
 
@@ -127,12 +128,15 @@ function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
       document.getElementById('weekly-date').textContent=d.subtitle||'';
       document.getElementById('weekly-price').textContent=d.price||'';
       document.getElementById('hero-price').textContent=d.price||'';
-      if(d.active!==true || !/^\d{4}-\d{2}-\d{2}$/.test(d.validThrough||'') || (d.validThrough && new Intl.DateTimeFormat('en-CA',{timeZone:'America/Denver',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())>d.validThrough)){document.getElementById('hero-dates').textContent='The next menu is on its way';document.getElementById('weekly-label').textContent='Coming Soon';document.getElementById('how-title').textContent='Coming up';document.getElementById('weekly-date').textContent='';document.getElementById('weekly-price').textContent='';document.getElementById('hero-price').textContent='';document.getElementById('how-description').textContent='We’re putting the next midweek menu together now. Bring someone you like; we’ll take care of dinner.';box.innerHTML='<div class="coming-soon-panel"><p class="eyebrow">Coming soon</p><h2>Another excuse to spend time together.</h2><p>Our next Cheap Date Night menu is taking shape. We’ll share it as soon as it’s ready.</p><a class="btn" href="../menu/">Explore the dinner menu</a></div>';return;}
-      document.getElementById('weekly-label').textContent='This Week';
+      const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Denver',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+      const active = d.active===true && /^\d{4}-\d{2}-\d{2}$/.test(d.validThrough||'') && today<=d.validThrough;
+      document.getElementById('hero-status').textContent=active?'Active':'Past menu';
+      document.getElementById('next-menu-note').hidden=active;
+      document.getElementById('weekly-label').textContent=active?'Active':'Past menu';
       document.getElementById('how-title').textContent='How It Works';
       if(d.description) document.getElementById('how-description').textContent=d.description;
       box.innerHTML=(d.sections||[]).map(s=>menuSectionHTML(s,true)).join('');
-    }catch(e){box.innerHTML='<p class="menu-load-error">This week’s Cheap Date Night menu is being updated. Please check back soon.</p>';console.error(e)}
+    }catch(e){console.error(e)}
   }
   async function loadDinner(){
     const box=document.getElementById('menu-sections');

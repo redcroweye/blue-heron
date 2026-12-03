@@ -5,6 +5,7 @@
     <div class="price-line">
       <span class="price-big">{{cheap_price}}</span>
       <span class="price-when">{{cheap_dates}}</span>
+      <span class="label" id="cheap-status" data-valid-through="{{cheap_valid_through}}" data-active="{{cheap_enabled}}">Past menu</span>
     </div>
     <div class="btn-row">
       <a class="btn btn-light" href="{{root}}reservations/">Reserve a table</a>
@@ -22,7 +23,10 @@
 <section class="section white">
   <div class="container">
 {{cheap_sections}}
-{{cheap_coming_soon}}
+<p id="next-menu-note">Our next menu is taking shape.</p>
+<script>
+(()=>{const el=document.getElementById("cheap-status");const today=new Intl.DateTimeFormat("sv-SE",{timeZone:"America/Denver",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());const active=el.dataset.active==="true" && /^\d{4}-\d{2}-\d{2}$/.test(el.dataset.validThrough) && today<=el.dataset.validThrough;el.textContent=active?"Active":"Past menu";document.getElementById("next-menu-note").hidden=active;})();
+</script>
   </div>
 </section>
 
