@@ -359,7 +359,7 @@ def build():
             schema = ld_tag(restaurant_schema(site))
         elif tpl == "menu":
             schema = ld_tag(menu_schema(menu, site))
-        og = find_photo("og")
+        og = find_photo("PXL_20261125_220501488")
         page_values = {
             "title": e(title),
             "description": e(desc),
