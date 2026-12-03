@@ -2,7 +2,7 @@
   "name": "The Blue Heron",
   "tagline": "Relaxed Dining, Refined Cuisine in Rapid City",
 
-  "indexable": false,
+  "indexable": true,
   "showDraftBanner": false,
   "siteUrl": "https://theblueheron.restaurant",
 

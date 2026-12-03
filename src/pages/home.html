@@ -18,7 +18,7 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="about">
   <div class="container split {{about_class}}">
     <div>
       <h2>Friendly Hospitality.<br>Elevated Flavors.</h2>
@@ -36,14 +36,14 @@
     <h2 class="section-title">Three ways to eat at The Blue Heron</h2>
     <p class="section-sub">Dinner, Tuesday to Saturday</p>
     <div class="cards">
-      <div class="card">
+      <div class="card" id="menu">
         <div class="eyebrow">Our kitchen</div>
         <h3>Scratch cooking, seasonal plates</h3>
         <p>Dishes built from French technique and ingredients from the Northern Great Plains.</p>
         <a class="more" href="{{root}}menu/">See the menu</a>
       </div>
-      <div class="card">
-        <div class="eyebrow">{{cheap_card_label}}</div>
+      <div class="card" id="special-menu-section">
+        <div class="eyebrow" id="special-menu">{{cheap_card_label}}</div>
         <h3>Cheap Date Night</h3>
         <p>{{cheap_card_copy}}</p>
         <a class="more" href="{{root}}cheap-date-night/">{{cheap_card_link}}</a>
@@ -60,7 +60,7 @@
 
 <section class="section">
   <div class="container">
-    <h2 class="section-title center">Guest Reviews</h2>
+    <h2 class="section-title center" id="reviews">Guest Reviews</h2>
     <p class="section-sub center">What people are saying about The Blue Heron</p>
     <div class="cards">
 {{reviews_cards}}

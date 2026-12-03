@@ -363,7 +363,7 @@ def build():
         page_values = {
             "title": e(title),
             "description": e(desc),
-            "robots_tag": "" if indexable else '<meta name="robots" content="noindex, nofollow">',
+            "robots_tag": '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">' if indexable else '<meta name="robots" content="noindex, nofollow">',
             "canonical_tag": f'<link rel="canonical" href="{e(url)}">' if indexable else "",
             "og_image_tag": f'<meta property="og:image" content="{e(base + "/" + og)}">' if og else "",
             "site_name": e(site["name"]),
@@ -379,6 +379,7 @@ def build():
         files[out_path] = fill(layout, page_values, "src/layout.html")
 
     files.update(archive_pages(records, layout, page_values, base, indexable))
+    files["data/menu.json"] = json.dumps(menu, indent=2, ensure_ascii=False) + "\n"
     if indexable:
         urls = "".join(f"  <url><loc>{e(base + '/' + p[0].replace('index.html', ''))}</loc></url>\n" for p in PAGES)
         urls += "".join(f"  <url><loc>{e(base + '/' + rel.replace('index.html', ''))}</loc></url>\n" for rel in files if rel.startswith("cheap-date-night/past/"))

@@ -8,6 +8,10 @@
 <meta name="description" content="{{description}}">
 {{robots_tag}}
 {{canonical_tag}}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{title}}">
+<meta name="twitter:description" content="{{description}}">
+<meta name="author" content="{{site_name}}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{description}}">
@@ -21,6 +25,13 @@
 <link rel="apple-touch-icon" href="{{root}}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{{root}}assets/css/site.css">
 {{schema}}
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TDXYN1QYGP"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-TDXYN1QYGP');
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
