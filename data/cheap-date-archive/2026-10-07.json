@@ -1,0 +1,71 @@
+{
+  "title": "Cheap Date Night",
+  "active": false,
+  "validThrough": "2026-10-08",
+  "subtitle": "Wednesday 10/7/26 & Thursday 10/8/26",
+  "price": "$50 for Two",
+  "description": "Each guest chooses an entrée with the paired beer or wine. If you prefer to skip the drinks and both choose the non-alcoholic option, enjoy one dessert to share instead.",
+  "sections": [
+    {
+      "title": "Entrées",
+      "subtitle": "",
+      "items": [
+        {
+          "name": "Pork Schnitzel Sandwich",
+          "price": "",
+          "description": "Hand-Breaded Pork Cutlet, Rosemary Mustard Aioli, Swiss Cheese, Red Cabbage Slaw, Toasted Bun",
+          "pairings": [
+            {
+              "label": "Wine",
+              "name": "Meiomi 2024",
+              "description": "California"
+            },
+            {
+              "label": "Beer",
+              "name": "Hamm’s Tall Boy",
+              "description": "From the Land of Sky Blue Waters"
+            }
+          ]
+        },
+        {
+          "name": "Asparagus Tomato Risotto",
+          "price": "",
+          "description": "Arborio Rice, Asparagus, Tomato, Corn, Tarragon, Parmesan",
+          "pairings": [
+            {
+              "label": "Wine",
+              "name": "Château du Pont Sauvignon Blanc 2024",
+              "description": "France"
+            },
+            {
+              "label": "Beer",
+              "name": "Grain Belt Premium",
+              "description": "The Friendly Beer. Minnesota Nice!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Dessert",
+      "subtitle": "",
+      "items": [
+        {
+          "name": "Cheesecake",
+          "price": "",
+          "description": "New York Style, Orange Suprêmes, Orange Marmalade"
+        },
+        {
+          "name": "Chocolate Tart",
+          "price": "",
+          "description": "Chocolate Ganache, Oreo Cookie Crust, French Vanilla Ice Cream"
+        },
+        {
+          "name": "Lemon Tart",
+          "price": "",
+          "description": "Lemon Curd, Raspberry Sauce, Toasted Meringue, Sable Dough"
+        }
+      ]
+    }
+  ]
+}
