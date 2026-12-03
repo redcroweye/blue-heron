@@ -1,0 +1,72 @@
+{
+  "title": "Cheap Date Night",
+  "active": false,
+  "subtitle": "06/17/2026 (archive filename date; service date unconfirmed)",
+  "price": "$40 for Two",
+  "description": "Each person gets a choice of entree served with the paired beer or wine, or choose a dessert to share.",
+  "sourceFilename": "06-17-2026.jpg",
+  "printedDate": null,
+  "dateReview": true,
+  "sections": [
+    {
+      "title": "Entrées",
+      "subtitle": "",
+      "items": [
+        {
+          "name": "Pork Loin",
+          "price": "",
+          "description": "Pan-Roasted Loin, Cheddar Cheese Grits, Sweet Corn, Braised Greens, Apple Slaw",
+          "pairings": [
+            {
+              "label": "Wine",
+              "name": "AVV Pinot Noir 2023",
+              "description": "Alexander Valley"
+            },
+            {
+              "label": "Beer",
+              "name": "Grain Belt Premium",
+              "description": "The good stuff"
+            }
+          ]
+        },
+        {
+          "name": "Panzanella Salad",
+          "price": "",
+          "description": "House-Made Focaccia Croutons, Tomato, Cucumber, Red Onion, Basil, Mozzarella, Chickpeas",
+          "pairings": [
+            {
+              "label": "Wine",
+              "name": "Stoller Pinot Noir Rosé 2024",
+              "description": "Willamette Valley"
+            },
+            {
+              "label": "Beer",
+              "name": "Modelo Especial",
+              "description": "Mexican Lager"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Dessert",
+      "items": [
+        {
+          "name": "Cheesecake",
+          "price": "",
+          "description": "New York Style, Orange Suprêmes, Orange Marmalade"
+        },
+        {
+          "name": "Chocolate Tart",
+          "price": "",
+          "description": "Chocolate Ganache, Oreo Cookie Crust, French Vanilla Ice Cream"
+        },
+        {
+          "name": "Lemon Tart",
+          "price": "",
+          "description": "Lemon Curd, Raspberry Sauce, Toasted Meringue, Sable Dough"
+        }
+      ]
+    }
+  ]
+}
