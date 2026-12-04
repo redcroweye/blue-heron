@@ -64,3 +64,18 @@ confirm `siteUrl`, add the closing time to `hours.schemaCloses` (for example
 
 ## Square
 Future Square connections go in `square/`. Never put access tokens in this repo.
+
+### BH-004: Launch gift cards
+
+1. In Square Dashboard, enable online eGift cards and copy the restaurant's public order URL.
+2. Open that URL in a signed-out browser and verify the merchant and checkout.
+3. Set `giftCardsUrl` in `data/site.json` to that exact public URL (no tokens).
+4. Run `python3 scripts/test_gift_cards.py`, then `python3 scripts/build.py && python3 scripts/build.py --check`.
+5. Preview the homepage, navigation and gift card landing page on desktop/mobile.
+   Test both Square buttons without submitting payment. In GA4 DebugView,
+   confirm `gift_card_purchase_click` and the appropriate `link_location`.
+6. Commit generated `docs/` changes with the configuration, review and publish.
+
+The feature is omitted from generated navigation and pages while the URL is
+null. Never publish a test URL. If disabling after launch, also remove the old
+generated `docs/gift-cards/index.html` file before committing.
