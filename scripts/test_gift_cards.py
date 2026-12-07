@@ -1,5 +1,6 @@
 """BH-004 build checks; no real transactions or network calls."""
 import unittest
+from datetime import date
 from unittest.mock import patch
 import build
 
@@ -40,6 +41,26 @@ class GiftCardTests(unittest.TestCase):
         if "sitemap.xml" in pages:
             self.assertIn("https://theblueheron.restaurant/gift-cards/", pages["sitemap.xml"])
             self.assertIn('rel="canonical" href="https://theblueheron.restaurant/gift-cards/"', gift)
+
+    def test_campaign_dates(self):
+        campaigns = build.load("gift-card-campaigns.json")
+        for day in [date(2026, 11, 15), date(2026, 12, 7), date(2026, 12, 25)]:
+            self.assertEqual("christmas-2026", build.active_gift_campaign(campaigns, day)["id"])
+        for day in [date(2026, 11, 14), date(2026, 12, 26), date(2027, 2, 14)]:
+            self.assertIsNone(build.active_gift_campaign(campaigns, day))
+        self.assertEqual("", build.gift_campaign_block(None))
+
+    def test_campaign_render(self):
+        url = "https://squareup.com/gift/TEST_ONLY/order"
+        active = build.active_gift_campaign(build.load("gift-card-campaigns.json"), date(2026, 12, 7))
+        with patch.object(build, "active_gift_campaign", return_value=active):
+            gift = self.render(url)["gift-cards/index.html"]
+            self.assertIn("Good taste is a wonderful gift.", gift)
+            self.assertIn('"@type": "WebPage"', gift)
+        with patch.object(build, "active_gift_campaign", return_value=None):
+            gift = self.render(url)["gift-cards/index.html"]
+            self.assertNotIn("Good taste is a wonderful gift.", gift)
+            self.assertIn("Good food makes a great gift.", gift)
 
     def test_bad_url(self):
         for url in ["http://squareup.com/gift/TEST/order",

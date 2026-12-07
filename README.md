@@ -79,3 +79,17 @@ Future Square connections go in `square/`. Never put access tokens in this repo.
 The feature is omitted from generated navigation and pages while the URL is
 null. Never publish a test URL. If disabling after launch, also remove the old
 generated `docs/gift-cards/index.html` file before committing.
+
+### Seasonal gift card campaigns
+
+Evergreen copy lives in `data/gift-cards.json`. Add approved seasonal campaigns to
+`data/gift-card-campaigns.json` with explicit inclusive ISO dates, label, headline and copy.
+The first matching record wins; keep campaigns nonoverlapping. The initial Christmas
+2026 window is proposed, November 15–December 25. After the end date the next build
+removes the seasonal block, while the evergreen page and checkout URL stay unchanged.
+No discount or other offer is implied. Run builds using Mountain local dates.
+
+The gift-card build workflow tests and generates review artifacts on demand and daily
+once merged into the default branch. It deliberately does not commit or deploy output.
+Review and publish regenerated docs separately; automatic live rollover requires an
+approved production deployment workflow. Do not use synthetic checkout links in data/site.json.

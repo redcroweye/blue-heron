@@ -71,6 +71,32 @@ def gift_card_url(site):
     return url
 
 
+def active_gift_campaign(campaigns, today=None):
+    """First configured campaign wins; dates are inclusive and explicit."""
+    today = today or date.today()
+    for campaign in campaigns:
+        start = date.fromisoformat(campaign["start"])
+        end = date.fromisoformat(campaign["end"])
+        if end < start:
+            raise ValueError("Gift card campaign end precedes start")
+        if start <= today <= end:
+            return campaign
+    return None
+
+
+def gift_campaign_block(campaign):
+    if not campaign:
+        return ""
+    return (
+        '<section class="section center" aria-labelledby="gift-campaign-title">'
+        '<div class="container">'
+        f'<p class="label">{e(campaign["label"])}</p>'
+        f'<h2 id="gift-campaign-title">{e(campaign["headline"])}</h2>'
+        f'<p>{e(campaign["copy"])}</p>'
+        '</div></section>'
+    )
+
+
 def gift_card_link(url, location):
     if not url:
         return ""
@@ -334,6 +360,8 @@ def build():
     site = load("site.json")
     gift_url = gift_card_url(site)
     pages = PAGES + ([GIFT_CARD_PAGE] if gift_url else [])
+    gifts = load("gift-cards.json") if gift_url else {}
+    campaign = active_gift_campaign(load("gift-card-campaigns.json")) if gift_url else None
     menu = load("menu.json")
     menu = menu if isinstance(menu, list) else menu.get("sections", [])
     reviews = load("reviews.json")
@@ -358,6 +386,10 @@ def build():
             "root": root,
             "gift_card_home": gift_card_home(gift_url, root),
             "gift_card_purchase": gift_card_link(gift_url, "gift_cards_page"),
+            "gift_headline": e(gifts.get("headline")),
+            "gift_intro": e(gifts.get("intro")),
+            "gift_occasions": e(gifts.get("occasions")),
+            "gift_campaign": gift_campaign_block(campaign),
             "site_name": e(site["name"]),
             "tagline": e(site["tagline"]),
             "phone": e(site["phone"]),
@@ -413,6 +445,16 @@ def build():
             schema = ld_tag(restaurant_schema(site))
         elif tpl == "menu":
             schema = ld_tag(menu_schema(menu, site))
+        elif tpl == "gift-cards":
+            schema = ld_tag({
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "name": title,
+                "description": desc,
+                "url": url,
+                "inLanguage": "en-US",
+                "about": {"@type": "Restaurant", "name": site["name"], "url": base + "/"},
+            })
         og = find_photo("PXL_20261125_220501488")
         page_values = {
             "title": e(title),
