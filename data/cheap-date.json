@@ -1,8 +1,8 @@
 {
   "title": "Cheap Date Night",
   "active": true,
-  "validThrough": "2026-12-03",
-  "subtitle": "Wednesday 12/2/26 & Thursday 12/3/26",
+  "validThrough": "2026-12-10",
+  "subtitle": "Wednesday 12/9/26 & Thursday 12/10/26",
   "price": "$50 for Two",
   "description": "Each guest chooses an entrée with the paired beer or wine. If you prefer to skip the drinks and both choose the non-alcoholic option, enjoy one dessert to share instead.",
   "sections": [
@@ -11,26 +11,9 @@
       "subtitle": "Choose one per guest",
       "items": [
         {
-          "name": "Chicken & Southern Dirty Rice",
+          "name": "Philly Pork Sandwich",
           "price": "",
-          "description": "Pan-Roasted Chicken, Jasmine Rice, Black Beans, Vegetables, Sausage, Chicken Velouté",
-          "pairings": [
-            {
-              "label": "Wine",
-              "name": "Silver Ghost Cabernet",
-              "description": "Napa Valley"
-            },
-            {
-              "label": "Beer",
-              "name": "Lost Cabin Lord Grizzly",
-              "description": "Scotch Ale"
-            }
-          ]
-        },
-        {
-          "name": "Marinara & Lentil Pasta",
-          "price": "",
-          "description": "Braised Lentils, Marinara, Rigatoni, Parmesan, Fresh Herbs",
+          "description": "Roasted Pork, Broccolini, Provolone Cheese, Hoagie Bun, Garlic Aioli, Served with Fries",
           "pairings": [
             {
               "label": "Wine",
@@ -39,8 +22,25 @@
             },
             {
               "label": "Beer",
+              "name": "Fernson Lion’s Paw",
+              "description": "Amber Lager"
+            }
+          ]
+        },
+        {
+          "name": "Vegetarian Pesto Pasta",
+          "price": "",
+          "description": "Butternut Squash, Mushrooms, Pistachio Pesto, Mozzarella Cheese, Rigatoni, Micro Arugula",
+          "pairings": [
+            {
+              "label": "Wine",
+              "name": "Schmitt Söhne Riesling 2024",
+              "description": "Germany"
+            },
+            {
+              "label": "Beer",
               "name": "Grain Belt Premium",
-              "description": "The Friendly Beer · Minnesota · Nice!"
+              "description": "The Friendly Beer: Minnesota Nice!"
             }
           ]
         }
