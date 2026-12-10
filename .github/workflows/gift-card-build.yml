@@ -1,0 +1,31 @@
+name: Gift card build review
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'data/**'
+      - 'src/**'
+      - 'scripts/**'
+      - '.github/workflows/gift-card-build.yml'
+  schedule:
+    - cron: '15 8 * * *'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    env:
+      TZ: America/Denver
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 scripts/test_gift_cards.py
+      - run: python3 scripts/build.py && python3 scripts/build.py --check
+      - run: git diff --stat && git status --short
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gift-card-build-review
+          path: docs/
+          retention-days: 7

@@ -16,6 +16,7 @@ import sys
 from datetime import date
 from html import escape
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -43,6 +44,81 @@ PAGES = [
      "Reservations, Hours and Location | The Blue Heron, Rapid City",
      "Reserve a table at The Blue Heron, 740 Mountain View Road, Rapid City. Dinner Tuesday to Saturday. Call (605) 416-9804."),
 ]
+
+
+GIFT_CARD_PAGE = (
+    "gift-cards/index.html", "gift-cards", "Gift Cards",
+    "Restaurant Gift Cards in Rapid City | The Blue Heron",
+    "Give dinner at The Blue Heron in Rapid City. Buy a digital restaurant gift card online for birthdays, holidays, anniversaries or just because.",
+)
+
+
+def gift_card_url(site):
+    url = site.get("giftCardsUrl")
+    if url is None or url == "":
+        return ""
+    if not isinstance(url, str) or any(c.isspace() for c in url):
+        raise ValueError("giftCardsUrl must be a public HTTPS Square gift card order URL")
+    parsed = urlsplit(url)
+    host = parsed.hostname or ""
+    squareup = host == "squareup.com" or host.endswith(".squareup.com")
+    squaresite = host.endswith(".square.site")
+    if (parsed.scheme != "https" or parsed.username or parsed.password or
+            parsed.port not in (None, 443) or
+            not ((squareup and re.fullmatch(r"/gift/[^/]+/order/?", parsed.path))
+                 or (squaresite and "gift" in parsed.path.lower()))):
+        raise ValueError("giftCardsUrl must be a public HTTPS Square gift card order URL")
+    return url
+
+
+def active_gift_campaign(campaigns, today=None):
+    """First configured campaign wins; dates are inclusive and explicit."""
+    today = today or date.today()
+    for campaign in campaigns:
+        start = date.fromisoformat(campaign["start"])
+        end = date.fromisoformat(campaign["end"])
+        if end < start:
+            raise ValueError("Gift card campaign end precedes start")
+        if start <= today <= end:
+            return campaign
+    return None
+
+
+def gift_campaign_block(campaign):
+    if not campaign:
+        return ""
+    return (
+        '<section class="section center" aria-labelledby="gift-campaign-title">'
+        '<div class="container">'
+        f'<p class="label">{e(campaign["label"])}</p>'
+        f'<h2 id="gift-campaign-title">{e(campaign["headline"])}</h2>'
+        f'<p>{e(campaign["copy"])}</p>'
+        '</div></section>'
+    )
+
+
+def gift_card_link(url, location):
+    if not url:
+        return ""
+    return (
+        f'<a class="btn" href="{e(url)}" target="_blank" rel="noopener" '
+        f'onclick="if(typeof gtag===\'function\')gtag(\'event\',\'gift_card_purchase_click\','
+        f'{{link_url:this.href,link_location:\'{location}\',transport_type:\'beacon\'}})">'
+        'Buy a Gift Card</a>'
+    )
+
+
+def gift_card_home(url, root):
+    if not url:
+        return ""
+    return (
+        '<section class="section white center" id="gift-cards"><div class="container">'
+        '<h2 class="section-title">Good food makes a great gift.</h2>'
+        '<p>Give someone a night at The Blue Heron. Food that’s fun, familiar, and a little bit fancy.</p>'
+        f'<div class="btn-row" style="justify-content:center">{gift_card_link(url, "homepage")}'
+        f'<a class="btn" href="{root}gift-cards/">Gift card information</a></div>'
+        '</div></section>'
+    )
 
 
 def load(name):
@@ -256,7 +332,7 @@ def archive_links(records, prefix=""):
     )
 
 
-def archive_pages(records, layout, page_values, base, indexable):
+def archive_pages(records, layout, page_values, base, indexable, site_pages):
     pages = {}
     def render(rel, title, description, content):
         root = "../" * rel.count("/")
@@ -264,7 +340,7 @@ def archive_pages(records, layout, page_values, base, indexable):
         values.update(title=e(title), description=e(description), root=root,
                       schema="", content=content,
                       canonical_tag=f'<link rel="canonical" href="{e(base + "/" + rel.replace("index.html", ""))}">' if indexable else "",
-                      nav="".join(f'<a href="{root}{p[0].replace("index.html", "")}">{e(p[2])}</a>' for p in PAGES if p[2]))
+                      nav="".join(f'<a href="{root}{p[0].replace("index.html", "")}">{e(p[2])}</a>' for p in site_pages if p[2]))
         pages[rel] = fill(layout, values, "archive layout")
     prefix = "cheap-date-night/past/"
     render(prefix+"index.html", "Past Cheap Date Night Menus | The Blue Heron",
@@ -282,6 +358,10 @@ def archive_pages(records, layout, page_values, base, indexable):
 
 def build():
     site = load("site.json")
+    gift_url = gift_card_url(site)
+    pages = PAGES + ([GIFT_CARD_PAGE] if gift_url else [])
+    gifts = load("gift-cards.json") if gift_url else {}
+    campaign = active_gift_campaign(load("gift-card-campaigns.json")) if gift_url else None
     menu = load("menu.json")
     menu = menu if isinstance(menu, list) else menu.get("sections", [])
     reviews = load("reviews.json")
@@ -296,7 +376,7 @@ def build():
     files = {}
     records = archive_records()
 
-    for out_path, tpl, nav_label, title, desc in PAGES:
+    for out_path, tpl, nav_label, title, desc in pages:
         root = "../" * out_path.count("/")
         hero = find_photo("hero")
         about = find_photo("about")
@@ -304,6 +384,12 @@ def build():
 
         values = {
             "root": root,
+            "gift_card_home": gift_card_home(gift_url, root),
+            "gift_card_purchase": gift_card_link(gift_url, "gift_cards_page"),
+            "gift_headline": e(gifts.get("headline")),
+            "gift_intro": e(gifts.get("intro")),
+            "gift_occasions": e(gifts.get("occasions")),
+            "gift_campaign": gift_campaign_block(campaign),
             "site_name": e(site["name"]),
             "tagline": e(site["tagline"]),
             "phone": e(site["phone"]),
@@ -348,7 +434,7 @@ def build():
         content = fill((SRC / "pages" / f"{tpl}.html").read_text(encoding="utf-8"), values, f"src/pages/{tpl}.html")
 
         nav = []
-        for p_out, p_tpl, label, _, _ in PAGES:
+        for p_out, p_tpl, label, _, _ in pages:
             if label:
                 cur = ' aria-current="page"' if p_tpl == tpl else ""
                 nav.append(f'<a href="{root}{p_out.replace("index.html", "")}"{cur}>{e(label)}</a>')
@@ -359,6 +445,16 @@ def build():
             schema = ld_tag(restaurant_schema(site))
         elif tpl == "menu":
             schema = ld_tag(menu_schema(menu, site))
+        elif tpl == "gift-cards":
+            schema = ld_tag({
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "name": title,
+                "description": desc,
+                "url": url,
+                "inLanguage": "en-US",
+                "about": {"@type": "Restaurant", "name": site["name"], "url": base + "/"},
+            })
         og = find_photo("PXL_20261125_220501488")
         page_values = {
             "title": e(title),
@@ -378,10 +474,10 @@ def build():
         }
         files[out_path] = fill(layout, page_values, "src/layout.html")
 
-    files.update(archive_pages(records, layout, page_values, base, indexable))
+    files.update(archive_pages(records, layout, page_values, base, indexable, pages))
     files["data/menu.json"] = json.dumps(menu, indent=2, ensure_ascii=False) + "\n"
     if indexable:
-        urls = "".join(f"  <url><loc>{e(base + '/' + p[0].replace('index.html', ''))}</loc></url>\n" for p in PAGES)
+        urls = "".join(f"  <url><loc>{e(base + '/' + p[0].replace('index.html', ''))}</loc></url>\n" for p in pages)
         urls += "".join(f"  <url><loc>{e(base + '/' + rel.replace('index.html', ''))}</loc></url>\n" for rel in files if rel.startswith("cheap-date-night/past/"))
         files["sitemap.xml"] = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
         files["robots.txt"] = f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n"
