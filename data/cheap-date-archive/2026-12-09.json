@@ -1,0 +1,71 @@
+{
+  "title": "Cheap Date Night",
+  "active": false,
+  "validThrough": "2026-12-10",
+  "subtitle": "Wednesday 12/9/26 & Thursday 12/10/26",
+  "price": "$50 for Two",
+  "description": "Each guest chooses an entrée with the paired beer or wine. If you prefer to skip the drinks and both choose the non-alcoholic option, enjoy one dessert to share instead.",
+  "sections": [
+    {
+      "title": "Entrées",
+      "subtitle": "Choose one per guest",
+      "items": [
+        {
+          "name": "Philly Pork Sandwich",
+          "price": "",
+          "description": "Roasted Pork, Broccolini, Provolone Cheese, Hoagie Bun, Garlic Aioli, Served with Fries",
+          "pairings": [
+            {
+              "label": "Wine",
+              "name": "Böen Pinot Noir 2023",
+              "description": "California"
+            },
+            {
+              "label": "Beer",
+              "name": "Fernson Lion’s Paw",
+              "description": "Amber Lager"
+            }
+          ]
+        },
+        {
+          "name": "Vegetarian Pesto Pasta",
+          "price": "",
+          "description": "Butternut Squash, Mushrooms, Pistachio Pesto, Mozzarella Cheese, Rigatoni, Micro Arugula",
+          "pairings": [
+            {
+              "label": "Wine",
+              "name": "Schmitt Söhne Riesling 2024",
+              "description": "Germany"
+            },
+            {
+              "label": "Beer",
+              "name": "Grain Belt Premium",
+              "description": "The Friendly Beer: Minnesota Nice!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Dessert",
+      "subtitle": "Available with the non-alcoholic option",
+      "items": [
+        {
+          "name": "Cheesecake",
+          "price": "",
+          "description": "New York Style, Orange Suprêmes, Orange Marmalade"
+        },
+        {
+          "name": "Chocolate Tart",
+          "price": "",
+          "description": "Chocolate Ganache, Oreo Cookie Crust, French Vanilla Ice Cream"
+        },
+        {
+          "name": "Pumpkin Pie",
+          "price": "",
+          "description": "Spiced Pumpkin Filling, Traditional Pie Crust, Whipped Cream, Cream Cheese Ice Cream, Salted Caramel, Pecan Crumble"
+        }
+      ]
+    }
+  ]
+}
