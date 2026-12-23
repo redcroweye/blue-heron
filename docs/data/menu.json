@@ -6,7 +6,7 @@
       {
         "name": "Steak Tartare (aka Tiger Meat)*",
         "price": "$19",
-        "description": "Diced Teres Major, Cornichons, Capers, Shallots, Tarragon, Chives, Sourdough Bread"
+        "description": "Diced Teres Major Steak, Cornichons, Capers, Shallots, Tarragon, Chives, Sourdough Bread"
       },
       {
         "name": "House Salad (v)",
@@ -19,9 +19,9 @@
         "description": "Marieke Gouda, Penta Bleu, Humboldt Fog, Fresh Fruit, Almonds, House-Made Focaccia"
       },
       {
-        "name": "Beet Salad (v)",
+        "name": "Beet Salad",
         "price": "$14",
-        "description": "Roasted Beets, Ricotta, Wasabi-Candied Pistachios, Red Wine Vinaigrette, micro Arugula"
+        "description": "Roasted Beets, Ricotta, Wasabi-Candied Pistachios, Red Wine Vinaigrette"
       },
       {
         "name": "Crab Beignets",
@@ -31,12 +31,12 @@
       {
         "name": "Butternut Squash Soup (v)",
         "price": "$9 bowl / $5 cup",
-        "description": "Puréed Butternut Squash, Diced Butternut Squash, Spiced Crème fraîche, Pepitas, Chives "
+        "description": "Puréed Butternut Squash, Diced Butternut Squash, Spiced Crème Fraîche, Pepitas, Chives"
       },
       {
-        "name": "Peach Salad (v)",
+        "name": "Poached Pear Salad (v)",
         "price": "$16",
-        "description": "Fresh Peaches, Red Wine Gastrique, Goat Cheese, Wasabi-Candied Pistachios, Micro Arugula, Basil Oil"
+        "description": "Bartlett Pear, Spiced Walnuts, Grapes, Truffle Gouda, Arugula, Lemon-Rosemary Vinaigrette, Red Wine Syrup"
       }
     ]
   },
@@ -50,24 +50,19 @@
         "description": "Pan-Roasted Steak, Garlic Mashed Potatoes, Baby Broccoli, Bordelaise Sauce"
       },
       {
-        "name": "Pork Shank",
+        "name": "Braised Pork Shank",
         "price": "$40",
-        "description": "Braised Pork Shank, Garlic Mashed Potatoes, Roasted Beats, Spiced Jus"
+        "description": "Pork Shank, Garlic Mashed Potatoes, Roasted Beets, Spiced Jus"
       },
       {
-        "name": "Lakeview Colony Chicken",
-        "price": "$34",
-        "description": "Roasted Half Chicken, Walnut-Sausage Stuffing, Green Beans, Lemon Rosemary Veloute"
+        "name": "RedBird Farms Chicken",
+        "price": "$26",
+        "description": "Roasted Chicken Breast, Walnut-Sausage Stuffing, Green Beans, Lemon Rosemary Gravy"
       },
       {
         "name": "Pan Roasted Pork Loin",
-        "price": "$25",
+        "price": "$26",
         "description": "Mashed Sweet Potatoes, Roasted Brussel Sprouts, Apple Slaw, Spiced Jus"
-      },
-      {
-        "name": "Skuna Bay Salmon*",
-        "price": "$38",
-        "description": "Bacon and Tomato Braised Lentils, Fennel Salad, Parsley, Herb Oil"
       },
       {
         "name": "Bolognese",
@@ -75,19 +70,24 @@
         "description": "Beef and Pork Ragù, Rigatoni Pasta, Tomato, Spinach, Oregano, Parmesan"
       },
       {
-        "name": "Fall Squash Gnocchi (v)",
-        "price": "$22",
-        "description": "House-Made Gnocchi, Butternut Squash-Ginger Purée, Roasted Butternut Squash, Roasted Mushrooms, Sage, Microgreens"
+        "name": "Pan Seared Salmon*",
+        "price": "$34",
+        "description": "Mushroom and Broccoli Risotto, Basil, Pistachio Pesto, Microgreen Salad"
       },
       {
-        "name": "Fish ‘n’ Chips",
+        "name": "Red Lake Nation Fish ‘n’ Chips",
         "price": "$28",
-        "description": "Tempura Battered Walleye, House-Made Tartar Sauce, House-Made Salt & Vinegar Chips, Fries, Salad (add $2)"
+        "description": "Tempura Battered Walleye, Tartar Sauce, Served with House-Made Salt & Vinegar Chips, Fries, or ½ Salad"
+      },
+      {
+        "name": "Fall Squash Gnocchi (v)",
+        "price": "$22",
+        "description": "House-Made Gnocchi, Butternut Squash-Ginger Purée, Roasted Butternut Squash, Roasted Mushrooms, Sage"
       },
       {
         "name": "Double Smash Burger",
         "price": "$18",
-        "description": "Grilled Onions, American Cheese, Dill Pickles, Bib Lettuce, House-Made Burger Sauce, Choice of House-Made Salt & Vinegar Chips or Fries"
+        "description": "Grilled Onions, American Cheese, Dill Pickles, Bibb Lettuce, House-Made Burger Sauce, Choice of House-Made Salt & Vinegar Chips or Fries"
       }
     ]
   },
@@ -101,9 +101,14 @@
         "description": "House Salt & Vinegar Seasoning"
       },
       {
-        "name": "Garlic Mashed Potatoes",
+        "name": "Mashed Potatoes",
         "price": "$6",
-        "description": "Crème Fraîche, Chives"
+        "description": "Garlic, Crème Fraîche, Chives"
+      },
+      {
+        "name": "Vegetable Risotto",
+        "price": "$9",
+        "description": "Mushrooms, Broccoli"
       },
       {
         "name": "Fries",
@@ -111,7 +116,7 @@
         "description": "House Salt & Vinegar Seasoning"
       },
       {
-        "name": "Mashed Sweet Potatoes",
+        "name": "Mashed Sweet",
         "price": "$6",
         "description": "Chives"
       },

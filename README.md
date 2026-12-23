@@ -64,3 +64,24 @@ confirm `siteUrl`, add the closing time to `hours.schemaCloses` (for example
 
 ## Square
 Future Square connections go in `square/`. Never put access tokens in this repo.
+
+## Full printed-menu update (photo → JSON → current + past menus)
+1. Upload the complete printed dinner menu to the established menu publishing
+   chat; the assistant transcribes the visible dish names, prices, descriptions,
+   dietary flags and raw-food warning into reviewed JSON with the same sections
+   as `data/menu.json`. Do not guess missing ingredients or mark a dish vegetarian
+   when the print does not. Ask for a clearer photo if any line is uncertain.
+2. Save the reviewed JSON as an input file outside the public repository.
+   Run `python3 scripts/publish_menu.py incoming.json --date YYYY-MM-DD` to
+   validate and preview. Use the local capture date, not a fabricated start date.
+3. Once approved, run the same command with `--apply` to preserve the outgoing
+   menu in `data/menu-archive/` and replace the current JSON. Re-uploading an
+   identical menu is a no-op. Keep the original photo in the private intake.
+4. Run `python3 scripts/build.py`, then `python3 scripts/build.py --check`.
+   Review the current page, JSON-LD, archive links and sitemap; show the price and
+   dish diff before publishing. Commit sources and generated pages together.
+5. The current dinner menu has no automatic Friday expiration. The six most
+   recent previous editions are linked on the menu; all past editions remain
+   crawlable at `/menu/past/`. Cheap Date Night is managed independently.
+   Minor approved dish edits may change `data/menu.json` and rebuild without
+   creating a seasonal edition. Do not edit generated HTML by hand.
