@@ -280,6 +280,55 @@ def archive_pages(records, layout, page_values, base, indexable):
     return pages
 
 
+
+def seasonal_records():
+    """Previous dinner-menu editions; all retained, newest archived first."""
+    records = []
+    for path in (DATA / "menu-archive").glob("*.json"):
+        if not re.fullmatch(r"(?:before-)?\d{4}-\d{2}-\d{2}(?:-v\d+)?", path.stem):
+            raise ValueError(f"Invalid seasonal archive filename: {path.name}")
+        record = json.loads(path.read_text(encoding="utf-8"))
+        if not record.get("label") or not record.get("sections") or not record.get("archivedOn"):
+            raise ValueError(f"Incomplete seasonal archive: {path.name}")
+        date.fromisoformat(record["archivedOn"])
+        records.append((path.stem, record))
+    return sorted(records, key=lambda x: (x[1]["archivedOn"], x[0]), reverse=True)
+
+
+def seasonal_links(records, prefix=""):
+    return "".join(
+        f'<li><a href="{prefix}{e(slug)}/">{e(d["label"])}</a></li>'
+        for slug, d in records
+    )
+
+
+def seasonal_pages(records, layout, page_values, base, indexable):
+    pages = {}
+    def render(rel, title, description, content):
+        root = "../" * rel.count("/")
+        values = dict(page_values)
+        values.update(title=e(title), description=e(description), root=root,
+                      schema="", content=content,
+                      canonical_tag=f'<link rel="canonical" href="{e(base + "/" + rel.replace("index.html", ""))}">' if indexable else "",
+                      nav="".join(f'<a href="{root}{p[0].replace("index.html", "")}">{e(p[2])}</a>' for p in PAGES if p[2]))
+        pages[rel] = fill(layout, values, "seasonal archive layout")
+    prefix = "menu/past/"
+    render(prefix+"index.html", "Past Dinner Menus | The Blue Heron",
+           "Explore previous seasonal dinner menus at The Blue Heron in Rapid City.",
+           '<section class="section"><div class="container"><h1>Past dinner menus</h1>'
+           '<p>Our menu changes with the season. Historical dishes and prices may no longer be available.</p>'
+           '<ul>'+seasonal_links(records)+'</ul><p><a href="../">Current dinner menu</a></p></div></section>')
+    for slug, d in records:
+        content = ('<section class="section"><div class="container"><p class="label">Past menu</p>'
+                   f'<h1>{e(d["label"])}</h1><p>Historical dishes and prices. Not the current menu.</p>'
+                   f'{menu_blocks(d["sections"])}'
+                   '<p class="fine">*Consuming raw or undercooked meats, poultry, seafood, shellfish or eggs may increase your risk of foodborne illness. (v) marks vegetarian dishes.</p>'
+                   '<p><a href="../">All past menus</a> · <a href="../../">Current dinner menu</a></p></div></section>')
+        render(prefix+slug+"/index.html", f'{d["label"]} | The Blue Heron',
+               f'Historical dinner menu at The Blue Heron, archived {d["archivedOn"]}.', content)
+    return pages
+
+
 def build():
     site = load("site.json")
     menu = load("menu.json")
@@ -295,6 +344,7 @@ def build():
     show_draft_banner = bool(site.get("showDraftBanner", not indexable))
     files = {}
     records = archive_records()
+    seasons = seasonal_records()
 
     for out_path, tpl, nav_label, title, desc in PAGES:
         root = "../" * out_path.count("/")
@@ -327,6 +377,7 @@ def build():
             "reviews_cards": review_cards(reviews),
             "social_cards": social_cards(site["social"]),
             "menu_sections": menu_blocks(menu),
+            "seasonal_menu_links": seasonal_links(seasons[:6], "past/"),
             "cheap_archive_links": archive_links(records[:5], "past/"),
             "cheap_sections": menu_blocks(cheap.get("sections", []), pairings=True) if cheap_active else "",
             "cheap_price": e(cheap.get("price", "")) if cheap_active else "",
@@ -380,10 +431,11 @@ def build():
         files[out_path] = fill(layout, page_values, "src/layout.html")
 
     files.update(archive_pages(records, layout, page_values, base, indexable))
+    files.update(seasonal_pages(seasons, layout, page_values, base, indexable))
     files["data/menu.json"] = json.dumps(menu, indent=2, ensure_ascii=False) + "\n"
     if indexable:
         urls = "".join(f"  <url><loc>{e(base + '/' + p[0].replace('index.html', ''))}</loc></url>\n" for p in PAGES)
-        urls += "".join(f"  <url><loc>{e(base + '/' + rel.replace('index.html', ''))}</loc></url>\n" for rel in files if rel.startswith("cheap-date-night/past/"))
+        urls += "".join(f"  <url><loc>{e(base + '/' + rel.replace('index.html', ''))}</loc></url>\n" for rel in files if rel.startswith(("cheap-date-night/past/", "menu/past/")))
         files["sitemap.xml"] = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
         files["robots.txt"] = f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n"
     else:
