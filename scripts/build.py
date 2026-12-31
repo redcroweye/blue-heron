@@ -42,6 +42,12 @@ PAGES = [
     ("reservations/index.html", "reservations", None,
      "Reservations, Hours and Location | The Blue Heron, Rapid City",
      "Reserve a table at The Blue Heron, 740 Mountain View Road, Rapid City. Dinner Tuesday to Saturday. Call (605) 416-9804."),
+    ("press/index.html", "press", None, "Behind the Heron | The Blue Heron", "Meet the people, craft and stories behind The Blue Heron."),
+    ("press/owners/index.html", "press-owners", None, "Meet the Magic Makers | The Blue Heron", "Meet the owners behind The Blue Heron."),
+    ("press/owners/benjamin-clausen/index.html", "press-ben", None, "Benjamin Clausen | The Blue Heron", "Meet chef and co-owner Benjamin Clausen."),
+    ("press/owners/drew/index.html", "press-drew", None, "Meet Drew | The Blue Heron", "Meet Drew, co-owner of The Blue Heron."),
+    ("press/our-roots/index.html", "press-roots", None, "Our Roots | The Blue Heron", "French technique and Northern Great Plains agriculture."),
+    ("press/brand-kit/index.html", "press-kit", None, "Media Resources | The Blue Heron", "Official restaurant information and brand resources."),
 ]
 
 
