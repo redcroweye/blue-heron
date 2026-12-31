@@ -1,0 +1,27 @@
+name: Behind the Heron preview
+on:
+  push:
+    branches: ['feature/behind-the-heron']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate and check website
+        run: |
+          python3 scripts/build.py
+          python3 scripts/build.py --check
+          test -f docs/press/index.html
+          test -f docs/press/owners/benjamin-clausen/index.html
+          test -f docs/press/owners/drew/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: behind-the-heron-preview
+          path: docs/
+          retention-days: 7
