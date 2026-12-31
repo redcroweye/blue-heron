@@ -417,6 +417,11 @@ def build():
             schema = ld_tag(restaurant_schema(site))
         elif tpl == "menu":
             schema = ld_tag(menu_schema(menu, site))
+        elif tpl.startswith("press"):
+            entity = {"@type": "WebPage", "@id": url, "url": url, "name": title, "description": desc, "isPartOf": {"@type": "WebSite", "url": base + "/"}}
+            if tpl == "press-ben":
+                entity["mainEntity"] = {"@type": "Person", "name": "Benjamin Clausen", "jobTitle": "Chef and co-owner", "url": url, "worksFor": {"@type": "Restaurant", "name": site["name"], "url": base + "/"}}
+            schema = ld_tag({"@context": "https://schema.org", **entity})
         og = find_photo("PXL_20261125_220501488")
         page_values = {
             "title": e(title),
