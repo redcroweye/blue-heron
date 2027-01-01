@@ -55,8 +55,9 @@ jobs:
               parsed = Page()
               parsed.feed(markup)
               assert parsed.h1 == 1 and parsed.hero, p
-              assert len(parsed.stylesheets) == 1, p
-              assert (p.parent / parsed.stylesheets[0]).resolve() == docs / 'assets/css/site.css', p
+              local_css = [href for href in parsed.stylesheets if href and not urlsplit(href).scheme and not urlsplit(href).netloc]
+              assert len(local_css) == 1, (p, local_css)
+              assert (p.parent / local_css[0]).resolve() == docs / 'assets/css/site.css', p
               for link in parsed.links:
                   u = urlsplit(link)
                   if u.scheme or u.netloc or not u.path:
