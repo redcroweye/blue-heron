@@ -1,1 +1,65 @@
-<section class="section"><div class="container"><a href="../">Behind the Heron</a><h1>Media Resources</h1><h2>Restaurant fact sheet</h2><p>The Blue Heron · {{street}}, {{city}}, {{region}} {{zip}}</p><p>Dinner: {{hours_days}}, {{hours_opens}}. Last seating: {{hours_last}}.</p><p>Locally owned scratch kitchen serving seasonal American cuisine with French technique.</p><h2>Brand assets</h2><p><a href="{{root}}assets/img/BH-Horizontal-White.svg" download>Horizontal logo (SVG)</a> · <a href="{{root}}assets/img/BH-Standard-White.svg" download>Standard logo (SVG)</a></p><p>Contact the restaurant for publication permissions and photography.</p><h2>Media inquiries</h2><p><a href="mailto:{{email}}">{{email}}</a> · <a href="tel:{{phone_digits}}">{{phone}}</a></p></div></section>
+<section class="hero compact left" style="{{hero_style}}">
+  <div class="container">
+    <div class="eyebrow">Press &amp; media</div>
+    <h1>Media Resources</h1>
+    <p class="lead">Official restaurant information and brand resources.</p>
+    <div class="btn-row">
+      <a class="btn btn-light" href="../">Behind the Heron</a>
+      <a class="btn btn-light" href="mailto:{{email}}">Media inquiries</a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="container band-grid">
+    <div><span class="label">Dinner</span>{{hours_days}}, from {{hours_opens}}</div>
+    <div><span class="label">Last seating</span>{{hours_last}}</div>
+    <div><span class="label">Find us</span>{{street}}, {{city}}, {{region}} {{zip}}</div>
+    <div><span class="label">Call</span><a href="tel:{{phone_digits}}">{{phone}}</a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split single">
+    <div>
+      <h2>Restaurant fact sheet</h2>
+      <p>Locally owned scratch kitchen serving seasonal American cuisine with French technique.</p>
+      <a class="btn" href="{{root}}menu/">View the menu</a>
+    </div>
+  </div>
+</section>
+
+<section class="section white">
+  <div class="container">
+    <h2 class="section-title">Brand assets</h2>
+    <p class="section-sub">Official logos</p>
+    <div class="cards">
+      <article class="card">
+        <h3>Horizontal logo</h3>
+        <p>White logo for dark backgrounds.</p>
+        <a class="more" href="{{root}}assets/img/BH-Horizontal-White.svg" download>Download SVG</a>
+      </article>
+      <article class="card">
+        <h3>Standard logo</h3>
+        <p>White logo for dark backgrounds.</p>
+        <a class="more" href="{{root}}assets/img/BH-Standard-White.svg" download>Download SVG</a>
+      </article>
+    </div>
+    <p class="fine">Contact the restaurant for publication permissions and photography.</p>
+  </div>
+</section>
+
+<section class="info section">
+  <div class="container info-grid">
+    <div>
+      <h2>Media inquiries</h2>
+      <p><a href="mailto:{{email}}">{{email}}</a></p>
+      <a class="btn btn-light" href="mailto:{{email}}">Email us</a>
+    </div>
+    <div>
+      <h2>Call the restaurant</h2>
+      <p>{{phone}}</p>
+      <a class="btn btn-light" href="tel:{{phone_digits}}">Call {{phone}}</a>
+    </div>
+  </div>
+</section>
