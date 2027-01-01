@@ -1,7 +1,7 @@
-name: Behind the Heron preview
+name: Behind the Heron RC2 preview
 on:
   push:
-    branches: ['feature/behind-the-heron']
+    branches: ['feature/behind-the-heron-rc2']
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,11 +17,58 @@ jobs:
         run: |
           python3 scripts/build.py
           python3 scripts/build.py --check
-          test -f docs/press/index.html
-          test -f docs/press/owners/benjamin-clausen/index.html
-          test -f docs/press/owners/drew/index.html
+      - name: Verify six press pages, shared CSS and local links
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit, unquote
+          import re
+
+          docs = Path('docs').resolve()
+          routes = ['', 'owners/', 'owners/benjamin-clausen/', 'owners/drew/', 'our-roots/', 'brand-kit/']
+
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.h1 = 0
+                  self.hero = False
+                  self.stylesheets = []
+                  self.links = []
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == 'h1':
+                      self.h1 += 1
+                  if tag == 'section' and 'hero' in a.get('class', '').split():
+                      self.hero = True
+                  if tag == 'link' and a.get('rel') == 'stylesheet':
+                      self.stylesheets.append(a.get('href'))
+                  if tag == 'a' and 'href' in a:
+                      self.links.append(a['href'])
+                  if tag == 'img' and 'src' in a:
+                      self.links.append(a['src'])
+
+          for route in routes:
+              p = docs / 'press' / route / 'index.html'
+              markup = p.read_text(encoding='utf-8')
+              assert not re.search(r'\{\{\s*[a-z_0-9]+\s*\}\}', markup), p
+              parsed = Page()
+              parsed.feed(markup)
+              assert parsed.h1 == 1 and parsed.hero, p
+              assert len(parsed.stylesheets) == 1, p
+              assert (p.parent / parsed.stylesheets[0]).resolve() == docs / 'assets/css/site.css', p
+              for link in parsed.links:
+                  u = urlsplit(link)
+                  if u.scheme or u.netloc or not u.path:
+                      continue
+                  target = (p.parent / unquote(u.path)).resolve()
+                  if target.is_dir():
+                      target = target / 'index.html'
+                  assert target.is_file(), (p, link)
+              print(f'Validated {p.relative_to(docs)}')
+          PY
       - uses: actions/upload-artifact@v4
         with:
-          name: behind-the-heron-preview
+          name: behind-the-heron-rc2-preview
           path: docs/
           retention-days: 7
